@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private cloud-synced player progression, personal bests, market upgrades, owned cosmetics, and daily challenge state. Contains no public PII.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public monkey runner nickname.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "bananaBank": {
+          "type": "integer",
+          "description": "Spendable Golden Bananas balance."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "All-time highest score."
+        },
+        "bestDistance": {
+          "type": "integer",
+          "description": "All-time farthest distance in meters."
+        },
+        "bestCombo": {
+          "type": "integer",
+          "description": "Highest combo multiplier achieved."
+        },
+        "raceWins": {
+          "type": "integer",
+          "description": "Total completed race victories."
+        },
+        "totalRuns": {
+          "type": "integer",
+          "description": "Total completed runs."
+        },
+        "equippedSkin": {
+          "type": "string",
+          "enum": ["classic", "tamarin", "explorer", "ninja", "royal", "lemur"]
+        },
+        "equippedTrail": {
+          "type": "string",
+          "enum": ["leaves", "sparkles", "petals", "wind"]
+        },
+        "ownedSkins": {
+          "type": "array",
+          "description": "Owned skin identifiers (max 10)."
+        },
+        "ownedTrails": {
+          "type": "array",
+          "description": "Owned trail identifiers (max 10)."
+        },
+        "upgrades": {
+          "type": "object",
+          "description": "Levels 1-5 for each power-up."
+        },
+        "consumables": {
+          "type": "object",
+          "description": "Stacked headstart and backupShield counts."
+        },
+        "daily": {
+          "type": "object",
+          "description": "Today's challenge progress, claimed IDs, and streak."
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "bananaBank",
+        "bestScore",
+        "bestDistance",
+        "bestCombo",
+        "raceWins",
+        "totalRuns",
+        "equippedSkin",
+        "equippedTrail",
+        "ownedSkins",
+        "ownedTrails",
+        "upgrades",
+        "consumables",
+        "daily",
+        "muted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly readable leaderboard entry for Endless, Daily Seed, or Race Wins rankings with compact ghost trajectory samples.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "score": {
+          "type": "integer"
+        },
+        "distance": {
+          "type": "integer"
+        },
+        "bananas": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["endless", "daily", "race"]
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "skin": {
+          "type": "string",
+          "enum": ["classic", "tamarin", "explorer", "ninja", "royal", "lemur"]
+        },
+        "raceWins": {
+          "type": "integer"
+        },
+        "ghostSamples": {
+          "type": "array",
+          "description": "Compact array (<= 80 items) of {t, x, y} integers."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "score",
+        "distance",
+        "bananas",
+        "mode",
+        "dateKey",
+        "skin",
+        "raceWins",
+        "ghostSamples",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Owner-isolated player cloud save document."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard rankings with compact ghost trajectories for racing."
+    }
+  }
+}

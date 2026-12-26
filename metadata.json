@@ -1,0 +1,6 @@
+{
+  "name": "Canopy Rush",
+  "description": "Fast-paced jungle canopy platformer where a monkey leaps between trees, swings on vines, races rivals live or against ghosts, collects power-ups, upgrades gear in the market, and completes daily challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
