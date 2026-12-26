@@ -4,7 +4,10 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig({
+  base: './',
+  // ... keep your existing plugins/settings here
+});
   return {
     plugins: [
       react(),
